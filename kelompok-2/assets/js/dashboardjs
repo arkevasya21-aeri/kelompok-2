@@ -1,0 +1,180 @@
+// Chart.js Default Settings
+Chart.defaults.font.family = "Segoe UI, Tahoma, Geneva, Verdana, sans-serif";
+Chart.defaults.color = "#5a5c69";
+
+// Siswa Per Kelas Chart
+const siswaPerKelasCtx = document
+  .getElementById("siswaPerKelasChart")
+  .getContext("2d");
+const siswaPerKelasChart = new Chart(siswaPerKelasCtx, {
+  type: "bar",
+  data: {
+    labels: [
+      "X RPL 1",
+      "X RPL 2",
+      "XI RPL 1",
+      "XI RPL 2",
+      "XII RPL 1",
+      "XII RPL 2",
+    ],
+    datasets: [
+      {
+        label: "Jumlah Siswa",
+        data: [32, 28, 30, 25, 22, 24],
+        backgroundColor: "rgba(78, 115, 223, 0.8)",
+        borderColor: "rgba(78, 115, 223, 1)",
+        borderWidth: 1,
+        borderRadius: 5,
+        barThickness: 20,
+      },
+    ],
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: false,
+      },
+      tooltip: {
+        backgroundColor: "rgba(0, 0, 0, 0.8)",
+        padding: 12,
+        titleFont: {
+          size: 14,
+          weight: "bold",
+        },
+        bodyFont: {
+          size: 13,
+        },
+        cornerRadius: 8,
+      },
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        grid: {
+          color: "rgba(0, 0, 0, 0.05)",
+          drawBorder: false,
+        },
+        ticks: {
+          padding: 10,
+        },
+      },
+      x: {
+        grid: {
+          display: false,
+        },
+        ticks: {
+          padding: 10,
+        },
+      },
+    },
+  },
+});
+
+// Guru Per Mapel Chart
+const guruPerMapelCtx = document
+  .getElementById("guruPerMapelChart")
+  .getContext("2d");
+const guruPerMapelChart = new Chart(guruPerMapelCtx, {
+  type: "doughnut",
+  data: {
+    labels: [
+      "Matematika",
+      "Bahasa Indonesia",
+      "Bahasa Inggris",
+      "Fisika",
+      "Kimia",
+      "Biologi",
+      "TIK",
+      "PKN",
+    ],
+    datasets: [
+      {
+        data: [3, 2, 2, 2, 1, 2, 3, 1],
+        backgroundColor: [
+          "#4e73df",
+          "#1cc88a",
+          "#36b9cc",
+          "#f6c23e",
+          "#e74a3b",
+          "#858796",
+          "#5a5c69",
+          "#f8f9fc",
+        ],
+        hoverBackgroundColor: [
+          "#2e59d9",
+          "#17a673",
+          "#2c9faf",
+          "#f4b619",
+          "#e02d1b",
+          "#6c6d75",
+          "#3a3b45",
+          "#d1d3e2",
+        ],
+        hoverBorderColor: "rgba(234, 236, 244, 1)",
+        borderWidth: 2,
+        borderRadius: 5,
+      },
+    ],
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: "bottom",
+        labels: {
+          padding: 15,
+          font: {
+            size: 12,
+          },
+        },
+      },
+      tooltip: {
+        backgroundColor: "rgba(0, 0, 0, 0.8)",
+        padding: 12,
+        titleFont: {
+          size: 14,
+          weight: "bold",
+        },
+        bodyFont: {
+          size: 13,
+        },
+        cornerRadius: 8,
+        callbacks: {
+          label: function (context) {
+            return context.label + ": " + context.parsed + " guru";
+          },
+        },
+      },
+    },
+    cutout: "60%",
+  },
+});
+
+// Add animation to cards
+document.addEventListener("DOMContentLoaded", function () {
+  const cards = document.querySelectorAll(".card");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = "translateY(0)";
+        }
+      });
+    },
+    {
+      threshold: 0.1,
+    }
+  );
+
+  cards.forEach((card) => {
+    card.style.opacity = 0;
+    card.style.transform = "translateY(20px)";
+    card.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+    observer.observe(card);
+  });
+});
